@@ -1,0 +1,226 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== BODY BACKGROUND ===== */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1e293b, #1e3a8a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+}
+
+/* ===== MAIN CARD ===== */
+.app {
+  width: 100%;
+  max-width: 750px;
+  background: #1e293b;
+  padding: 50px 45px;
+  border-radius: 28px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  transition: 0.3s ease;
+  overflow: visible;   /* IMPORTANT FIX */
+}
+
+/* ===== TITLE ===== */
+h1 {
+  text-align: center;
+  color: #f8fafc;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 35px;
+  letter-spacing: 1px;
+}
+
+/* ===== INPUT SECTION ===== */
+.input-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+/* ===== INPUTS ===== */
+.input-container input {
+  flex: 1;
+  min-width: 150px;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  background: #334155;
+  color: white;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.input-container input:focus {
+  background: #475569;
+  box-shadow: 0 0 0 2px #3b82f6;
+}
+
+/* ===== TIME GROUP ===== */
+.time-group {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+}
+
+/* SELECT FIXED STYLE */
+.time-group select {
+  flex: 1;
+  min-width: 80px;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  background: #334155;
+  color: white;
+  font-size: 14px;
+  position: relative;
+  z-index: 5; /* Prevent dropdown hiding */
+  cursor: pointer;
+}
+
+.time-group select:focus {
+  background: #475569;
+  box-shadow: 0 0 0 2px #3b82f6;
+}
+
+/* ===== ADD BUTTON ===== */
+#addBtn {
+  padding: 14px 25px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#addBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* ===== FILTERS ===== */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.filter {
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: none;
+  background: #334155;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.filter:hover {
+  background: #475569;
+}
+
+.filter.active {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+/* ===== TASK LIST ===== */
+.task-container {
+  margin-top: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== TASK CARD ===== */
+.task {
+  background: #334155;
+  padding: 18px 22px;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  color: white;
+  transition: 0.3s ease;
+  animation: fadeUp 0.4s ease;
+}
+
+.task:hover {
+  background: #475569;
+  transform: translateY(-2px);
+}
+
+.task.completed {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.actions button {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+  font-size: 12px;
+  cursor: pointer;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.complete { background: #22c55e; }
+.edit { background: #f59e0b; }
+.delete { background: #ef4444; }
+
+.actions button:hover {
+  transform: scale(1.05);
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .app {
+    padding: 35px 25px;
+  }
+
+  .input-container {
+    flex-direction: column;
+  }
+
+  .task {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
