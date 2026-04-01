@@ -75,5 +75,3 @@ Open `index.html` in browser.
 ## 👩‍💻 Author
 
 **Sreeja Reddy Chowdavaram**
-GitHub: https://github.com/SreejaReddyChowdavaram
-
